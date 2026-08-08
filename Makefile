@@ -1,4 +1,4 @@
-.PHONY: setup build up down logs health test lint backup restore clean restart status
+.PHONY: setup build up down logs health test lint backup restore clean restart status dashboard
 
 setup:
 	cp -n .env.example .env 2>/dev/null || true
@@ -76,3 +76,6 @@ clean:
 destroy:
 	docker compose down -v --remove-orphans --rmi local
 	docker volume prune -f
+
+dashboard:
+	@bash scripts/dashboard.sh
