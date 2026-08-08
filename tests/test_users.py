@@ -1,6 +1,9 @@
 import pytest
 
+from tests.conftest import requires_db
 
+
+@requires_db
 @pytest.mark.asyncio
 async def test_create_user(client):
     response = await client.post(
@@ -14,6 +17,7 @@ async def test_create_user(client):
     assert "id" in data
 
 
+@requires_db
 @pytest.mark.asyncio
 async def test_create_user_duplicate_email(client):
     await client.post(
@@ -27,6 +31,7 @@ async def test_create_user_duplicate_email(client):
     assert response.status_code == 409
 
 
+@requires_db
 @pytest.mark.asyncio
 async def test_list_users(client):
     response = await client.get("/users/")
@@ -35,6 +40,7 @@ async def test_list_users(client):
     assert isinstance(data, list)
 
 
+@requires_db
 @pytest.mark.asyncio
 async def test_get_user(client):
     create_response = await client.post(
@@ -49,6 +55,7 @@ async def test_get_user(client):
     assert data["name"] == "Get User"
 
 
+@requires_db
 @pytest.mark.asyncio
 async def test_get_user_not_found(client):
     response = await client.get("/users/00000000-0000-0000-0000-000000000000")

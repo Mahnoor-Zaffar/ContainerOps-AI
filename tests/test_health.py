@@ -1,5 +1,7 @@
 import pytest
 
+from tests.conftest import requires_db
+
 
 @pytest.mark.asyncio
 async def test_health_returns_200(client):
@@ -16,6 +18,7 @@ async def test_health_returns_status(client):
     assert "database" in data
 
 
+@requires_db
 @pytest.mark.asyncio
 async def test_health_database_connected(client):
     response = await client.get("/health")

@@ -40,9 +40,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r docker/api/requirements.txt
-      - run: python -m pytest tests/ -v
+      - run: python -m pytest tests/ -v --tb=short
         env:
           DATABASE_URL: postgresql+asyncpg://containerops:testpassword@localhost:5432/containerops_test
+          PYTHONIOENCODING: utf-8
 
   docker:
     runs-on: ubuntu-latest
