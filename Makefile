@@ -26,7 +26,7 @@ health:
 	docker compose ps
 	@echo ""
 	@echo "API Health:"
-	@curl -s http://localhost:8000/health | python -m json.tool 2>/dev/null || echo "API not responding"
+	@curl -s http://localhost:8000/health 2>/dev/null || echo "API not responding"
 
 restart:
 	docker compose restart
