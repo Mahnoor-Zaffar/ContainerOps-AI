@@ -9,8 +9,10 @@ ENV POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-changeme}
 
 # The base image ships gosu, a Go binary whose bundled standard library has known
 # vulnerabilities. su-exec takes the same arguments and is the Alpine equivalent.
-RUN apk add --no-cache su-exec \
-    && ln -sf /sbin/su-exec /usr/local/bin/gosu
+RUN apk upgrade --no-cache \
+    && apk add --no-cache su-exec \
+    && rm /usr/local/bin/gosu \
+    && ln -s /sbin/su-exec /usr/bin/gosu
 
 COPY init/ /docker-entrypoint-initdb.d/
 
