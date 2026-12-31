@@ -2,7 +2,9 @@
 
 **AI-Assisted Container Operations with OpenCode + Docker MCP**
 
-A production-minded containerized application stack operated through OpenCode and Docker MCP, demonstrating containerization, service orchestration, networking, persistence, observability, backup/recovery, security hardening, and AI-assisted infrastructure operations.
+A production-minded container stack operated by an AI agent through Docker MCP, with permission tiers and a propose, approve, act and verify workflow.
+
+[Case study](https://www.mahnoorzaffar.dev/#case-containerops-ai) · [Demo script](DEMO.md)
 
 ```
                          Developer
